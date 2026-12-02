@@ -1,0 +1,22 @@
+on:
+    workflow_dispatch:
+
+permissions:
+    contents: read
+    id-token: write
+
+jobs:
+    verify-aws-identity:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Configure AWS credentials through OIDC
+              uses: aws-actions/configure-aws-credentials@v4.3.1
+              with:
+                role-to-assume: ${{ vars.AWS_ROLE_ARN}}
+                aws-region: eu-north-1
+
+            - name: Verify AWS identity
+              run: aws sts get-caller-identity
+
+    
