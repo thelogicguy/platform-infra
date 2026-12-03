@@ -4,7 +4,7 @@ variable "github_owner" {
 }
 
 variable "github_owner_id" {
-  description = "GitHub user/organization numeric ID."
+  description = "GitHub owner numeric ID."
   type        = string
 }
 
