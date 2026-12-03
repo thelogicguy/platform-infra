@@ -11,3 +11,13 @@ variable "github_branch" {
   description = "GitHub branch name."
   type        = string
 }
+
+variable "github_owner_id" {
+  description = "GitHub owner numeric ID."
+  type        = string
+}
+
+variable "github_repository_id" {
+  description = "GitHub repository numeric ID."
+  type        = string
+}
