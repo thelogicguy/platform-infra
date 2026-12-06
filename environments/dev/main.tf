@@ -7,3 +7,18 @@ module "identity" {
   github_repository_id = var.github_repository_id
   github_branch        = var.github_branch
 }
+
+module "network" {
+  source = "../../modules/network"
+
+  environment          = "dev"
+  vpc_cidr             = var.vpc_cidr
+  availability_zones   = var.availability_zones
+  public_subnet_cidrs  = var.public_subnet_cidrs
+  private_subnet_cidrs = var.private_subnet_cidrs
+  cluster_name         = var.cluster_name
+
+  tags = {
+    ManagedBy = "Terraform"
+  }
+}
