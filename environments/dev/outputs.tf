@@ -27,3 +27,29 @@ output "nat_gateway_ids" {
   description = "NAT Gateway IDs."
   value       = module.network.nat_gateway_ids
 }
+
+
+output "eks_cluster_name" {
+  description = "Name of the EKS cluster."
+  value       = module.eks.cluster_name
+}
+
+output "eks_cluster_endpoint" {
+  description = "Kubernetes API endpoint."
+  value       = module.eks.cluster_endpoint
+}
+
+output "eks_cluster_version" {
+  description = "Kubernetes version."
+  value       = module.eks.cluster_version
+}
+
+output "eks_node_security_group_id" {
+  description = "Worker-node security group ID."
+  value       = module.eks.node_security_group_id
+}
+
+output "eks_oidc_provider_arn" {
+  description = "EKS OIDC provider ARN."
+  value       = module.eks.oidc_provider_arn
+}
